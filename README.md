@@ -8,7 +8,7 @@
 sudo apt update && sudo apt upgrade -y
 sudo apt install -y nginx git mysql-client curl jq awscli
 
-  ```bash
+  ```
 
 # ----------------------------
 # Install Node.js 18 LTS
@@ -18,7 +18,7 @@ sudo apt install -y nginx git mysql-client curl jq awscli
 curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
 sudo apt install -y nodejs
 
-  ```bash
+  ```
 # ----------------------------
 # Install PM2 globally
 # ----------------------------
@@ -26,7 +26,7 @@ sudo apt install -y nodejs
 
 sudo npm install -g pm2
 
-  ```bash
+  ```
 
 # ----------------------------
 # Clone EpicBook repository
@@ -38,7 +38,7 @@ cd /home/ubuntu
 git clone https://github.com/pravinmishraaws/theepicbook.git
 cd theepicbook
 
-  ```bash
+  ```
 
 # Install Node.js dependencies
 
@@ -46,7 +46,7 @@ cd theepicbook
 
 npm install
 
-  ```bash
+  ```
 
 # ----------------------------
 # Fetch DB credentials from AWS Secrets Manager
@@ -70,7 +70,7 @@ export DB_NAME=$(echo $DB_SECRET_JSON | jq -r .DB_NAME)
 export DB_PORT=$(echo $DB_SECRET_JSON | jq -r .DB_PORT)
 export DB_SSL=$(echo $DB_SECRET_JSON | jq -r .DB_SSL)
 
-  ```bash
+  ```
 
 # ----------------------------
 # Start Node.js backend using PM2
@@ -81,7 +81,7 @@ pm2 start server.js --name epicbook-api
 pm2 save
 pm2 status
 
-  ```bash
+  ```
 
 # ----------------------------
 # Configure Nginx
@@ -113,16 +113,24 @@ server {
     }
 }
 
-  ```bash
+  ```
 
 # Start the backend with PM2:
+
+  ```bash
+
 pm2 start server.js --name epicbook-api
+
+  ```
 
 
 
 # Enable and start Nginx
+
+  ```bash
+  
 sudo systemctl enable nginx
 sudo systemctl restart nginx
 
 
-  ```bash
+  ```
