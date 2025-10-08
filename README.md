@@ -1,34 +1,59 @@
-  ```bash
+
 # ----------------------------
 # Update and install packages
 # ----------------------------
+
+  ```bash
+
 sudo apt update && sudo apt upgrade -y
 sudo apt install -y nginx git mysql-client curl jq awscli
+
+  ```bash
 
 # ----------------------------
 # Install Node.js 18 LTS
 # ----------------------------
+  ```bash
+
 curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
 sudo apt install -y nodejs
 
+  ```bash
 # ----------------------------
 # Install PM2 globally
 # ----------------------------
+  ```bash
+
 sudo npm install -g pm2
+
+  ```bash
 
 # ----------------------------
 # Clone EpicBook repository
 # ----------------------------
+
+  ```bash
+
 cd /home/ubuntu
 git clone https://github.com/pravinmishraaws/theepicbook.git
 cd theepicbook
 
+  ```bash
+
 # Install Node.js dependencies
+
+  ```bash
+
 npm install
+
+  ```bash
 
 # ----------------------------
 # Fetch DB credentials from AWS Secrets Manager
 # ----------------------------
+
+  ```bash
+
 SECRET_NAME="epicbook-db-secret"  # Replace with your secret name
 REGION="us-east-1"                # Replace with your region
 
@@ -45,15 +70,25 @@ export DB_NAME=$(echo $DB_SECRET_JSON | jq -r .DB_NAME)
 export DB_PORT=$(echo $DB_SECRET_JSON | jq -r .DB_PORT)
 export DB_SSL=$(echo $DB_SECRET_JSON | jq -r .DB_SSL)
 
+  ```bash
+
 # ----------------------------
 # Start Node.js backend using PM2
 # ----------------------------
+  ```bash
+
 pm2 start server.js --name epicbook-api
 pm2 save
+pm2 status
+
+  ```bash
 
 # ----------------------------
 # Configure Nginx
 # ----------------------------
+
+  ```bash
+
 sudo tee /etc/nginx/sites-available/default >/dev/null <<'NGINX_CONF'
 server {
     listen 80 default_server;
@@ -77,7 +112,8 @@ server {
         proxy_cache_bypass $http_upgrade;
     }
 }
-NGINX_CONF
+
+  ```bash
 
 # Start the backend with PM2:
 pm2 start server.js --name epicbook-api
@@ -87,5 +123,6 @@ pm2 start server.js --name epicbook-api
 # Enable and start Nginx
 sudo systemctl enable nginx
 sudo systemctl restart nginx
+
 
   ```bash
