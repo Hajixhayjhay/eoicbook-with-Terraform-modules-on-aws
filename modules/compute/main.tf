@@ -7,10 +7,10 @@ resource "aws_instance" "epicbook" {
   key_name               = var.key_name
   iam_instance_profile   = aws_iam_instance_profile.ec2_instance_profile.name
 
-  user_data = templatefile("${path.module}/user_data.sh.tpl", {
-    db_secret_name = var.db_secret_name
-    region         = var.region
-  })
+  # user_data = templatefile("${path.module}/user_data.sh.tpl", {
+   # db_secret_name = var.db_secret_name
+  #  region         = var.region
+  #})
 
   tags = {
     Name = "${var.project_name}-${var.environment}-ec2"
