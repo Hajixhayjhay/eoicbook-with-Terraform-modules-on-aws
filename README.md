@@ -79,6 +79,11 @@ server {
 }
 NGINX_CONF
 
+# Start the backend with PM2:
+pm2 start server.js --name epicbook-api
+
+
+
 # Enable and start Nginx
 sudo systemctl enable nginx
 sudo systemctl restart nginx
