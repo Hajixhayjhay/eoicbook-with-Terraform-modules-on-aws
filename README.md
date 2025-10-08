@@ -1,4 +1,4 @@
-#!/bin/bash
+  ```bash
 # ----------------------------
 # Update and install packages
 # ----------------------------
@@ -87,3 +87,5 @@ pm2 start server.js --name epicbook-api
 # Enable and start Nginx
 sudo systemctl enable nginx
 sudo systemctl restart nginx
+
+  ```bash
